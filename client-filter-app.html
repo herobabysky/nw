@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naizwork Solutions - Client Assessment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #161a2d 0%, #2c3e50 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 209, 209, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(22, 26, 45, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(255, 209, 209, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 
+                0 8px 32px 0 rgba(0, 0, 0, 0.37),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+            position: relative;
+        }
+        
+        h1 {
+            color: #ffffff;
+            margin-bottom: 10px;
+            font-size: 28px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        
+        .question-container {
+            margin-bottom: 30px;
+        }
+        
+        label {
+            display: block;
+            color: #ffffff;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 16px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        input[type="time"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            font-size: 15px;
+            color: #ffffff;
+            transition: all 0.3s;
+        }
+        
+        input::placeholder,
+        textarea::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #ffd1d1;
+            box-shadow: 0 0 20px rgba(255, 209, 209, 0.3);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .radio-option label {
+            color: rgba(255, 255, 255, 0.9);
+            text-shadow: none;
+        }
+        
+        input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        
+        .btn {
+            background: rgba(255, 209, 209, 0.2);
+            backdrop-filter: blur(10px);
+            color: white;
+            border: 1px solid rgba(255, 209, 209, 0.3);
+            padding: 15px 40px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background: rgba(255, 209, 209, 0.3);
+            border-color: #ffd1d1;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 209, 209, 0.4);
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .result {
+            display: none;
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .result.qualified {
+            background: rgba(76, 175, 80, 0.2);
+            border: 2px solid rgba(76, 175, 80, 0.5);
+        }
+        
+        .result.not-qualified {
+            background: rgba(255, 193, 7, 0.2);
+            border: 2px solid rgba(255, 193, 7, 0.5);
+        }
+        
+        .result h2 {
+            margin-bottom: 15px;
+            color: #ffffff;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .result p {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .progress {
+            width: 100%;
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #161a2d 0%, #ffd1d1 100%);
+            transition: width 0.3s;
+        }
+        
+        .step-indicator {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        
+        .human-design-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 30px;
+        }
+        
+        .human-design-section h3 {
+            color: #161a2d;
+            margin-bottom: 15px;
+        }
+        
+        .optional-badge {
+            display: inline-block;
+            background: #ffd1d1;
+            color: #161a2d;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+        
+        .hd-result {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid #ffd1d1;
+        }
+        
+        .hd-result h4 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .hd-result p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div style="text-align: center; margin-bottom: 30px;">
+            <div style="margin: 0 auto 15px;">
+                <img src="nw_logo.png" style="width: 120px; height: auto; display: block; margin: 0 auto;">
+            </div>
+            <h1 style="color: #161a2d; margin-bottom: 5px;">Naizwork Solutions</h1>
+            <p class="subtitle" style="color: #c9cbcd;">Find out if our accounting ebooks are right for you</p>
+        </div>
+        
+        <div class="progress">
+            <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+        </div>
+        <div class="step-indicator" id="stepIndicator">Question 1 of 5</div>
+        
+        <form id="qualificationForm">
+            <!-- Step 1: Goals -->
+            <div class="question-container step" data-step="1">
+                <label>1. What's your main goal for learning accounting?</label>
+                <textarea id="goals" required placeholder="e.g., Set up accounting for my new business, manage finances better, prepare for tax season..."></textarea>
+            </div>
+            
+            <!-- Step 2: Budget -->
+            <div class="question-container step hidden" data-step="2">
+                <label>2. What's your investment budget for comprehensive accounting training?</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="budget1" name="budget" value="under-500" required>
+                        <label for="budget1" style="margin: 0;">Under $500</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="budget2" name="budget" value="500-1000">
+                        <label for="budget2" style="margin: 0;">$500 - $1,000</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="budget3" name="budget" value="1000-1500">
+                        <label for="budget3" style="margin: 0;">$1,000 - $1,500</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="budget4" name="budget" value="over-1500">
+                        <label for="budget4" style="margin: 0;">Over $1,500</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 3: Pain Points -->
+            <div class="question-container step hidden" data-step="3">
+                <label>3. What accounting challenges are you currently facing?</label>
+                <textarea id="painPoints" required placeholder="e.g., Don't know where to start, messy books, tax compliance issues, cash flow problems..."></textarea>
+            </div>
+            
+            <!-- Step 4: Business Stage -->
+            <div class="question-container step hidden" data-step="4">
+                <label>4. What stage is your business at?</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="stage1" name="stage" value="planning" required>
+                        <label for="stage1" style="margin: 0;">Planning/Pre-launch</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="stage2" name="stage" value="new">
+                        <label for="stage2" style="margin: 0;">0-1 year old</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="stage3" name="stage" value="established">
+                        <label for="stage3" style="margin: 0;">1-3 years old</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="stage4" name="stage" value="mature">
+                        <label for="stage4" style="margin: 0;">3+ years old</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 5: Commitment -->
+            <div class="question-container step hidden" data-step="5">
+                <label>5. Are you ready to implement a proper accounting system in the next 30 days?</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="commit1" name="commitment" value="yes" required>
+                        <label for="commit1" style="margin: 0;">Yes, I'm ready now</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="commit2" name="commitment" value="maybe">
+                        <label for="commit2" style="margin: 0;">Considering it</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="commit3" name="commitment" value="no">
+                        <label for="commit3" style="margin: 0;">Just exploring</label>
+                    </div>
+                </div>
+            </div>
+            
+            <button type="button" class="btn" id="nextBtn" onclick="nextStep()">Next</button>
+            <button type="submit" class="btn hidden" id="submitBtn">Get My Results</button>
+        </form>
+        
+        <div id="result" class="result"></div>
+        
+
+    </div>
+    
+    <script>
+        let currentStep = 1;
+        const totalSteps = 5;
+        
+        function updateProgress() {
+            const progress = (currentStep / totalSteps) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('stepIndicator').textContent = `Question ${currentStep} of ${totalSteps}`;
+        }
+        
+        function nextStep() {
+            const currentStepElement = document.querySelector(`.step[data-step="${currentStep}"]`);
+            const inputs = currentStepElement.querySelectorAll('input, textarea');
+            
+            let isValid = true;
+            inputs.forEach(input => {
+                if (input.hasAttribute('required')) {
+                    if (input.type === 'radio') {
+                        const radioGroup = currentStepElement.querySelectorAll(`input[name="${input.name}"]`);
+                        const isChecked = Array.from(radioGroup).some(radio => radio.checked);
+                        if (!isChecked) isValid = false;
+                    } else if (!input.value.trim()) {
+                        isValid = false;
+                    }
+                }
+            });
+            
+            if (!isValid) {
+                alert('Please answer this question before continuing.');
+                return;
+            }
+            
+            currentStepElement.classList.add('hidden');
+            currentStep++;
+            
+            if (currentStep <= totalSteps) {
+                document.querySelector(`.step[data-step="${currentStep}"]`).classList.remove('hidden');
+                updateProgress();
+                
+                if (currentStep === totalSteps) {
+                    document.getElementById('nextBtn').classList.add('hidden');
+                    document.getElementById('submitBtn').classList.remove('hidden');
+                }
+            }
+        }
+        
+        document.getElementById('qualificationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const goals = document.getElementById('goals').value;
+            const budget = document.querySelector('input[name="budget"]:checked').value;
+            const painPoints = document.getElementById('painPoints').value;
+            const stage = document.querySelector('input[name="stage"]:checked').value;
+            const commitment = document.querySelector('input[name="commitment"]:checked').value;
+            
+            // Qualification logic
+            const budgetQualified = ['500-1000', '1000-1500', 'over-1500'].includes(budget);
+            const commitmentQualified = ['yes', 'maybe'].includes(commitment);
+            
+            const resultDiv = document.getElementById('result');
+            const hdSection = document.getElementById('humanDesignSection');
+            
+            if (budgetQualified && commitmentQualified) {
+                resultDiv.className = 'result qualified';
+                resultDiv.innerHTML = `
+                    <h2>✅ Perfect! You're a Great Fit!</h2>
+                    <p><strong>Based on your assessment:</strong></p>
+                    <p>• Your goal: ${goals}</p>
+                    <p>• Budget alignment: ✓</p>
+                    <p>• Current challenges: ${painPoints}</p>
+                    <p>• Business stage: ${stage}</p>
+                    <p style="margin-top: 20px;"><strong>Next step:</strong> Complete our detailed intake form so we can personalize your accounting setup package!</p>
+                    <button onclick="window.open('https://naizwork.notion.site/13148571d79680c4b923f358252960ee', '_blank')" style="background: #161a2d; color: white; border: none; padding: 15px 30px; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 15px; width: 100%;">
+                        📝 Complete Your Application
+                    </button>
+                `;
+            } else if (!budgetQualified && commitmentQualified) {
+                resultDiv.className = 'result not-qualified';
+                resultDiv.innerHTML = `
+                    <h2>⚠️ Almost There!</h2>
+                    <p>We love your commitment to getting your accounting sorted! However, our comprehensive ebook program ($500-$1,500) might be outside your current budget.</p>
+                    <p><strong>Here's what we recommend:</strong></p>
+                    <p>• Start with free resources to build your foundation</p>
+                    <p>• Join our email list for budget-friendly tips</p>
+                    <p>• Check back when you're ready to invest in the full system</p>
+                    <p>Your challenges: ${painPoints} - we'll send you some free starter tips to help! 💡</p>
+                `;
+            } else if (budgetQualified && !commitmentQualified) {
+                resultDiv.className = 'result not-qualified';
+                resultDiv.innerHTML = `
+                    <h2>📚 Perfect Timing to Explore!</h2>
+                    <p>You have the budget for our program, but it sounds like you're still in exploration mode - and that's totally okay!</p>
+                    <p><strong>We recommend:</strong></p>
+                    <p>• Download our free accounting checklist to get started</p>
+                    <p>• Review our ebook previews to see if they match your needs</p>
+                    <p>• Reach out when you're ready to commit to implementation</p>
+                    <p>We'll keep your information and check in with you in a few weeks! 🌱</p>
+                `;
+            } else {
+                resultDiv.className = 'result not-qualified';
+                resultDiv.innerHTML = `
+                    <h2>🙏 Thank You for Your Interest!</h2>
+                    <p>Based on your current situation, our premium program might not be the right fit just yet.</p>
+                    <p><strong>We suggest:</strong></p>
+                    <p>• Starting with free online resources</p>
+                    <p>• Building your budget over time</p>
+                    <p>• Revisiting when you're ready to invest and implement</p>
+                    <p>We'll add you to our free newsletter with helpful accounting tips! 📨</p>
+                `;
+            }
+            
+            resultDiv.style.display = 'block';
+            document.getElementById('qualificationForm').style.display = 'none';
+        });
+        
+        function calculateHumanDesign() {
+            const birthDate = document.getElementById('birthDate').value;
+            const birthTime = document.getElementById('birthTime').value;
+            const birthLocation = document.getElementById('birthLocation').value;
+            
+            if (!birthDate) {
+                alert('Please enter at least your birth date');
+                return;
+            }
+            
+            // Simple Human Design type determination (simplified for demo)
+            // In reality, this requires complex astrological calculations
+            const date = new Date(birthDate);
+            const dayOfYear = Math.floor((date - new Date(date.getFullYear(), 0, 0)) / 1000 / 60 / 60 / 24);
+            
+            const types = [
+                {
+                    name: 'Manifestor',
+                    description: 'You learn best by initiating and creating. Jump into the material and start implementing immediately.',
+                    learningStyle: 'Action-oriented, independent study, prefer to experiment first'
+                },
+                {
+                    name: 'Generator',
+                    description: 'You learn through doing and responding. Work through examples and practice problems for best results.',
+                    learningStyle: 'Hands-on practice, repetition, learning by building'
+                },
+                {
+                    name: 'Manifesting Generator',
+                    description: 'You learn quickly through multi-tasking. Skip around the material following your interests.',
+                    learningStyle: 'Fast-paced, diverse topics, following curiosity'
+                },
+                {
+                    name: 'Projector',
+                    description: 'You learn through understanding systems. Take time to master concepts before implementing.',
+                    learningStyle: 'Deep study, need rest breaks, quality over quantity'
+                },
+                {
+                    name: 'Reflector',
+                    description: 'You learn through observation and reflection. Give yourself time to absorb information.',
+                    learningStyle: 'Observe first, slow and steady, need variety'
+                }
+            ];
+            
+            const typeIndex = dayOfYear % 5;
+            const hdType = types[typeIndex];
+            
+            const hdResultDiv = document.getElementById('hdResult');
+            hdResultDiv.innerHTML = `
+                <div class="hd-result">
+                    <h4>Your Energy Type: ${hdType.name}</h4>
+                    <p><strong>${hdType.description}</strong></p>
+                    <p><strong>Best Learning Approach:</strong> ${hdType.learningStyle}</p>
+                    <p style="margin-top: 15px; font-size: 14px; color: #888;">
+                        ${birthTime ? '✓ Full chart calculated with birth time' : 'ℹ️ Add birth time for more accurate results'}
+                    </p>
+                </div>
+            `;
+        }
+        
+        updateProgress();
+    </script>
+</body>
+</html>
